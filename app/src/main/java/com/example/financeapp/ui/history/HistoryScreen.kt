@@ -73,6 +73,11 @@ private fun HistoryContent(state: HistoryState.Ready, onAdd: () -> Unit, modifie
                         stringResource(R.string.ruble_amount, formatter.format(state.balance)),
                         style = MaterialTheme.typography.headlineMedium,
                     )
+                    Text(
+                        stringResource(R.string.history_count, state.transactions.size),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
             }
             Button(onClick = onAdd, modifier = Modifier.fillMaxWidth().padding(top = 16.dp, bottom = 24.dp)) {

@@ -6,6 +6,7 @@
     <string name="ruble_income">+%1$s ₽</string>
     <string name="add_transaction">Добавить операцию</string>
     <string name="history_empty">Операций пока нет</string>
+    <string name="history_count">Операций: %1$d</string>
     <string name="history_load_failed">Не удалось загрузить операции.</string>
     <string name="retry">Повторить</string>
     <string name="editor_title">Новая операция</string>

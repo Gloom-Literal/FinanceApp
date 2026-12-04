@@ -30,6 +30,8 @@ import androidx.compose.ui.unit.dp
 import com.example.financeapp.R
 import com.example.financeapp.domain.TransactionType
 
+private const val MAX_AMOUNT_LENGTH = 9
+
 @Composable
 internal fun EditorScreen(state: EditorState, onIntent: (EditorIntent) -> Unit, onBack: () -> Unit) {
     val canEdit = state.status != EditorStatus.SAVING && state.status != EditorStatus.SAVED
@@ -82,7 +84,10 @@ private fun TransactionFields(state: EditorState, enabled: Boolean, onIntent: (E
     val invalidAmount = state.status == EditorStatus.INVALID_AMOUNT
     OutlinedTextField(
         value = state.amount,
-        onValueChange = { onIntent(EditorIntent.ChangeAmount(it)) },
+        onValueChange = { value ->
+            // Ограничиваем длину, чтобы сумма всегда помещалась в Int и не вызывала переполнение.
+            if (value.length <= MAX_AMOUNT_LENGTH) onIntent(EditorIntent.ChangeAmount(value))
+        },
         enabled = enabled,
         modifier = Modifier.fillMaxWidth(),
         label = { Text(stringResource(R.string.amount)) },
