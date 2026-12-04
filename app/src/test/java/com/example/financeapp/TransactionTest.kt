@@ -15,4 +15,20 @@ class TransactionTest {
 
         assertEquals(4_294_967_293L, balance)
     }
+
+    @Test
+    fun signedAmountMatchesTransactionType() {
+        val income = Transaction(amount = 1000, type = TransactionType.INCOME, description = "Стипендия")
+        val expense = Transaction(amount = 250, type = TransactionType.EXPENSE, description = "Обед")
+
+        assertEquals(1000L, income.signedAmount)
+        assertEquals(-250L, expense.signedAmount)
+    }
+
+    @Test
+    fun emptyHistoryHasZeroBalance() {
+        val balance = emptyList<Transaction>().sumOf(Transaction::signedAmount)
+
+        assertEquals(0L, balance)
+    }
 }
