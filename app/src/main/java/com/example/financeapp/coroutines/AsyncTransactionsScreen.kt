@@ -53,12 +53,23 @@ internal fun AsyncTransactionsScreen(viewModel: AsyncTransactionsViewModel, onOp
 
             AsyncTransactionsState.Loading -> Text(stringResource(R.string.transaction_loading))
 
-            is AsyncTransactionsState.Content -> current.transactions.forEach { transaction ->
-                val label = when (transaction.type) {
-                    TransactionType.INCOME -> R.string.transaction_history_income
-                    TransactionType.EXPENSE -> R.string.transaction_history_expense
+            is AsyncTransactionsState.Content -> {
+                val balance = current.transactions.sumOf { transaction ->
+                    if (transaction.type == TransactionType.INCOME) {
+                        transaction.amount.toLong()
+                    } else {
+                        -transaction.amount.toLong()
+                    }
                 }
-                Text(stringResource(label, transaction.description, transaction.amount))
+                Text(stringResource(R.string.async_balance, balance))
+                Text(stringResource(R.string.transaction_count, current.transactions.size))
+                current.transactions.forEach { transaction ->
+                    val label = when (transaction.type) {
+                        TransactionType.INCOME -> R.string.transaction_history_income
+                        TransactionType.EXPENSE -> R.string.transaction_history_expense
+                    }
+                    Text(stringResource(label, transaction.description, transaction.amount))
+                }
             }
 
             AsyncTransactionsState.Error -> {
